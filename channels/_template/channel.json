@@ -1,0 +1,17 @@
+{
+  "name": "My Channel",
+  "theme": "night",
+  "colors": {},
+  "currency": "$",
+  "locale": "en-US",
+  "numbers": "international",
+  "voice": { "engine": "kokoro", "name": "am_michael", "speed": 1.0, "language": "en" },
+  "say_as": {},
+  "music": "calm_pad.wav",
+  "duck": 14,
+  "travel": true,
+  "legal": "",
+  "avoid_words": [],
+  "never_say": [],
+  "end_card": { "name": "My Channel", "line": "Follow for more", "url": "", "foot": "", "seconds": 3 }
+}

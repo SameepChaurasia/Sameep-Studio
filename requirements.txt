@@ -1,0 +1,8 @@
+# Installed into .venv by setup.py
+numpy
+pillow
+fonttools
+kokoro-onnx          # the built-in voice, runs on any processor
+soundfile
+opencv-python-headless
+kaggle               # only used by "studio kaggle"

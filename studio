@@ -1,0 +1,7 @@
+#!/bin/sh
+here="$(cd "$(dirname "$0")" && pwd)"
+export PYTHONUTF8=1
+for py in "$here/.venv/bin/python" "$here/.venv/Scripts/python.exe" python3; do
+  [ -x "$py" ] && break
+done
+exec "$py" "$here/tools/studio/studio.py" "$@"

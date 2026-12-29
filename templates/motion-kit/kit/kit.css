@@ -1,0 +1,129 @@
+/* Motion tokens (kit/motion.js): enter 0.5-0.9 s, exits faster, one top-left key light. */
+:root {
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-enter: 700ms;
+  --dur-exit: 300ms;
+  --stagger: 60ms;
+  --key-shadow: drop-shadow(5px 6px 16px rgba(11, 14, 20, 0.32));
+}
+/* Motion kit text layer. Gold #D4AF37, ivory #F5F1E6, muted #8A8F98, accent steel blue #5B84B1. */
+@font-face { font-family: 'Inter'; src: url('fonts/Inter-Variable.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay-Variable.ttf') format('truetype'); font-weight: 400 900; }
+html, body { margin: 0; background: #0b0e14; }
+#root { position: relative; overflow: hidden; background: #0b0e14; font-family: 'Inter', sans-serif; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+#art { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+#art > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+video.cl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+video.cl.panel { left: 40px; width: 1000px; height: 562px; top: calc(42% - 281px); border-radius: 18px; z-index: 2;
+  outline: 2px solid rgba(212, 175, 55, 0.7); outline-offset: -1px; box-shadow: 10px 14px 40px rgba(5, 7, 12, 0.6); }   /* Shorts panel (BUILD_LIST §2) */
+video.cl.panel-bg { filter: blur(22px) brightness(0.62) saturate(0.85); transform: scale(1.15); z-index: 1; }
+#vignette { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(5,7,10,0.42) 100%); }
+#ui { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: #f5f1e6; }
+.mk { position: absolute; left: 50%; top: 50%; white-space: nowrap; text-align: center; will-change: transform, opacity; }
+
+/* shared text styles */
+/* the top line sits on a dark plate at a readable size (bare gold 26 px was lost on light or busy backgrounds) */
+.kicker { font: 700 30px/1 'Inter'; letter-spacing: 0.26em; text-transform: uppercase; color: #d4af37; background: rgba(11,14,20,0.8); padding: 10px 22px 12px; border-radius: 10px; }
+[data-orient='portrait'] .kicker { font-size: 34px; }
+.title { font: 700 64px/1.1 'Playfair'; color: #f5f1e6; text-shadow: 0 4px 24px rgba(0,0,0,0.6); }
+.big { font: 800 118px/1 'Inter'; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: #f2d27a; text-shadow: 0 6px 30px rgba(0,0,0,0.55); }
+.usd { font: 600 40px/1 'Inter'; font-variant-numeric: tabular-nums; color: #c9ced8; }
+.note { font: 500 30px/1.3 'Inter'; color: #d9dde5; }
+.src { font: 500 18px/1.25 'Inter'; color: rgba(245,241,230,0.55); letter-spacing: 0.04em; white-space: normal; width: max-content; max-width: 860px; text-align: center; }   /* a long credit wraps, never leaves the frame */
+.tag { font: 700 34px/1 'Inter'; font-variant-numeric: tabular-nums; color: #f5f1e6; text-shadow: 0 2px 12px rgba(0,0,0,0.85); }
+.tag.gold { color: #f2d27a; }
+.tag.small { font-size: 28px; font-weight: 600; }
+.stamp-wrap { position: absolute; }
+.stamp { font: 800 34px/1.05 'Inter'; letter-spacing: 0.06em; text-transform: uppercase; color: #c0392b; border: 5px solid #c0392b; border-radius: 6px; padding: 10px 18px; transform: rotate(-7deg); background: rgba(251,246,234,0.88); box-shadow: 0 6px 24px rgba(0,0,0,0.35); white-space: nowrap; text-align: center; }
+.pct { font: 800 44px/1 'Inter'; font-variant-numeric: tabular-nums; color: #f2d27a; text-shadow: 0 2px 14px rgba(0,0,0,0.8); }
+
+/* map */
+.map-name { font: 700 50px/1.1 'Playfair'; color: #f2d27a; }
+.map-sub { font: 500 28px/1.2 'Inter'; color: #f5f1e6; letter-spacing: 0.06em; margin-top: 6px; }
+.map-label { padding: 8px 22px 12px; }
+
+/* lower third over clips */
+/* above the burned-in caption band (bottom 82-96 %) and bigger */
+.ov-bar { left: 7.6% !important; top: 70.5% !important; width: 7px; height: 112px; background: #d4af37; }
+.ov-title { left: 9% !important; top: 67.4% !important; transform: none !important; font: 700 58px/1.08 'Playfair'; white-space: normal; width: max-content; max-width: 1500px; color: #f5f1e6; text-shadow: 0 3px 16px rgba(0,0,0,0.9); text-align: left; }
+.ov-sub { left: 9% !important; top: 74.6% !important; transform: none !important; font: 600 30px/1 'Inter'; letter-spacing: 0.1em; text-transform: uppercase; color: #d4af37; text-shadow: 0 2px 10px rgba(0,0,0,0.9); text-align: left; }
+.ov-title, .ov-sub { transform-origin: left center; }
+/* a dark plate under the lower third, so it reads on cream miniatures and paper as well as on night footage */
+.ov-title, .ov-sub { background: rgba(11,14,20,0.82); padding: 2px 16px 6px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* kinetic type */
+.kin { font: 800 104px/1.05 'Inter'; letter-spacing: -0.01em; color: #f5f1e6; text-shadow: 0 8px 40px rgba(0,0,0,0.6); }
+.kin .g { color: #f2d27a; }
+.kin-word { display: inline-block; margin: 0 0.16em; }
+
+/* person card */
+.p-name { font: 700 70px/1 'Playfair'; color: #f5f1e6; text-shadow: 0 4px 22px rgba(0,0,0,0.7); text-align: left; }
+.p-role { font: 600 30px/1.2 'Inter'; color: #d4af37; letter-spacing: 0.06em; text-align: left; }
+.p-years { font: 500 28px/1 'Inter'; font-variant-numeric: tabular-nums; color: #c9ced8; letter-spacing: 0.1em; text-align: left; }
+.p-node { font: 600 26px/1 'Inter'; color: #f5f1e6; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+
+/* documents */
+.doc-fade { left: 0 !important; top: 0 !important; transform: none !important; width: 100%; height: 100%; pointer-events: none; background: linear-gradient(180deg, rgba(30,22,14,0.92) 0%, rgba(30,22,14,0) 9%, rgba(30,22,14,0) 91%, rgba(30,22,14,0.92) 100%); }
+/* "Illustrative reconstruction" in a fixed corner on a dark plate (was white on cream / tiny gold, over the subject line) */
+/* 16:9: top-right over the desk beside the page (the page's top edge ends ~84 % across), so it never sits on the subject line */
+/* 16:9 documents: a deeper top fade, so the header line above the key fades out instead of being cut by the frame edge */
+[data-orient='landscape'] .doc-fade { background: linear-gradient(180deg, rgba(30,22,14,0.96) 0%, rgba(30,22,14,0.75) 7%, rgba(30,22,14,0) 17%, rgba(30,22,14,0) 91%, rgba(30,22,14,0.92) 100%); }
+.doc-badge { left: auto !important; right: 2% !important; top: 3.4% !important; transform: none !important; text-align: left; white-space: normal; width: 270px;
+  font: 700 25px/1.2 'Inter'; letter-spacing: 0.05em; text-transform: uppercase; color: #f5f1e6;
+  background: rgba(11,14,20,0.86); border-left: 5px solid #d4af37; border-radius: 4px; padding: 9px 18px 11px; }
+.doc-badge span { display: block; margin-top: 4px; font: 500 23px/1.25 'Inter'; letter-spacing: 0.02em; text-transform: none; color: #d9dde5; }
+[data-orient='portrait'] .doc-badge { left: 4% !important; right: auto !important; top: 74.5% !important;   /* under the caption band, off the subject line and the hook */ width: auto; max-width: 860px; font-size: 28px; letter-spacing: 0.1em; }
+[data-orient='portrait'] .doc-badge span { font-size: 26px; }
+.vs-plate { width: 132px; height: 132px; border-radius: 50%; font: 800 58px/132px 'Playfair'; letter-spacing: 0; color: #f2d27a;
+  background: rgba(11,14,20,0.94); border: 3px solid #d4af37; box-shadow: 0 6px 26px rgba(0,0,0,0.55); }
+.doc-tag { font:600 20px/1 'Inter'; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245,241,230,0.7); }
+
+/* boardroom_vote */
+.tally { font: 800 72px/1 'Inter'; font-variant-numeric: tabular-nums; }
+.tally .yes { color: #6fbf8f; } .tally .no { color: #e0705f; }
+
+#ui.has-hook .kicker, #ui.has-hook .title { visibility: hidden; }
+.hook { font: 800 66px/1.1 'Inter'; color: #f2d27a; white-space: normal; width: 920px; text-shadow: 0 4px 22px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.9); }
+
+/* word-by-word captions (Shorts) */
+#captions { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.caption { font: 800 64px/1.15 'Inter'; color: rgba(245,241,230,0.55); text-transform: uppercase; white-space: normal; width: 900px;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9); }
+.caption span.on { color: #f5f1e6; }
+.caption span.on:last-of-type { color: #f2d27a; }
+
+/* portrait (Shorts) reflow */
+[data-orient='portrait'] .title { font-size: 58px; }
+[data-orient='portrait'] .big { font-size: 104px; }
+[data-orient='portrait'] .kin { font-size: 92px; white-space: normal; width: 900px; }
+[data-orient='portrait'] .map-name { font-size: 54px; }
+[data-orient='portrait'] .ov-bar { top: 83.6% !important; height: 120px; }
+[data-orient='portrait'] .ov-title { top: 80.4% !important; font-size: 44px; line-height: 1.15; white-space: normal; width: max-content; max-width: 890px; }
+[data-orient='portrait'] .ov-sub { top: 87.8% !important; font-size: 27px; white-space: normal; max-width: 890px; }
+[data-orient='portrait'] .p-name { font-size: 64px; }
+/* Shorts A13: titles, tags and lower-thirds wrap inside the frame (never cut at the edge) */
+[data-orient='portrait'] .title, [data-orient='portrait'] .kicker, [data-orient='portrait'] .tag, [data-orient='portrait'] .note, [data-orient='portrait'] .fig-title { white-space: normal; width: max-content; max-width: 900px; }
+.legal { font: 800 30px/1.15 'Inter'; letter-spacing: 0.08em; text-transform: uppercase; color: #f5f1e6; background: rgba(11,14,20,0.82); border: 2px solid #d4af37; border-radius: 6px; padding: 8px 16px; white-space: normal; width: max-content; max-width: 880px; }
+[data-orient='portrait'] .hook { font-size: 60px; }
+.caption { text-shadow: 0 3px 0 #000, 0 0 18px rgba(0,0,0,0.95); -webkit-text-stroke: 2px rgba(0,0,0,0.85); paint-order: stroke fill; }
+
+/* anatomy figures (paper): card corners, legal note and labels in ink */
+.fig-corner { font: 600 22px/1 'Inter'; letter-spacing: 0.14em; text-transform: uppercase; color: #5b4f42; }
+.fig-title { font: 700 40px/1.1 'Playfair'; color: #1f1a17; white-space: nowrap; }
+.fig-note { font: 600 22px/1.2 'Inter'; color: #7a2e1b; background: rgba(251,246,234,0.92); border-left: 4px solid #7a2e1b; padding: 8px 14px; }
+.fig-label { font: 700 26px/1.15 'Inter'; letter-spacing: 0.08em; text-transform: uppercase; color: #1f1a17; text-align: center; background: rgba(251,246,234,0.88); padding: 6px 12px; border-radius: 3px; box-shadow: 0 2px 10px rgba(60,40,20,0.18); }
+.fig-label small { display: block; font: 500 18px/1.2 'Inter'; letter-spacing: 0.02em; text-transform: none; color: #5b4f42; margin-top: 3px; }
+#ui.has-hook .mini-title, #ui.has-hook .mini-kicker, #ui.has-hook .fig-title, #ui.has-hook .sm-title, #ui.has-hook .sm-kicker { visibility: hidden; }
+/* portrait (A13): hook and captions sit on a dark plate so gold and cream text stays readable over paper and miniatures */
+[data-orient='portrait'] .hook { width: max-content; max-width: 940px; background: rgba(11,14,20,0.80); padding: 12px 26px 16px; border-radius: 12px; }
+[data-orient='portrait'] .caption { width: max-content; max-width: 940px; background: rgba(11,14,20,0.72); padding: 6px 22px 10px; border-radius: 12px; color: rgba(245,241,230,0.7); }
+
+/* a counter over footage sits on a dark plate (white/gold on busy monitors was unreadable:, S1_006) */
+.ov-plate { background: rgba(11,14,20,0.76); padding: 4px 26px 10px; border-radius: 12px; }
+/* the same plate for template labels (no ov- prefix: those stay clamped above the 16:9 caption band) */
+.lbl-plate { background: rgba(11,14,20,0.76); padding: 4px 22px 8px; border-radius: 10px; }
+.donut-small { font: 500 0.62em/1.2 'Inter'; color: #f5f1e6; letter-spacing: 0.04em; margin-top: 4px; }

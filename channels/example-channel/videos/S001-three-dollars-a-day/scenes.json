@@ -1,0 +1,43 @@
+{
+  "id": "S001",
+  "date": "2026-01-01",
+  "title": "Three dollars a day",
+  "orientation": "portrait",
+  "main_picture": "a coffee cup that slowly turns into a tower of coins",
+  "facts": ["Plain arithmetic: 3 x 365 = 1,095 and 3 x 52 = 156"],
+  "shots": [
+    {
+      "say": "Three dollars. Every single day.",
+      "template": "punch_lines",
+      "params": { "lines": [{ "text": "Three dollars.", "at": "@three", "color": "key" }, { "text": "Every single day.", "at": "@every", "color": "loss" }], "keep": true },
+      "sfx": [["impact", "@three"]]
+    },
+    {
+      "say": "\"It is only a coffee,\" he says. His grandma has a shop, and she can count.",
+      "template": "story_stage",
+      "params": {
+        "place": "shop", "counter": true,
+        "cast": [{ "who": "boy", "x": 0.28 }, { "who": "grandma", "x": 0.72 }],
+        "moods": [{ "who": "boy", "mood": "happy", "at": 0 }, { "who": "boy", "mood": "think", "at": "@count" }, { "who": "grandma", "mood": "happy", "at": "@count" }],
+        "acts": [{ "who": "boy", "pose": "shrug", "at": "@only" }, { "who": "grandma", "pose": "show_left", "at": "@count", "item": "coin" }],
+        "says": [{ "who": "boy", "text": "Only a coffee!", "at": "@only", "out": "@grandma" }, { "who": "grandma", "text": "Let us count.", "at": "@count" }]
+      },
+      "sfx": [["pop", "@only"]]
+    },
+    {
+      "say": "One coffee a week costs $156 a year. One every day? More than a thousand.",
+      "template": "versus_split",
+      "params": {
+        "title": "One year of coffee",
+        "left": { "name": "Once a week", "value": 156, "display": "$156", "color": "#2e8b57", "land": "@$156" },
+        "right": { "name": "Every day", "value": 1095, "display": "$1,095", "color": "#c0392b", "land": "@thousand" }
+      }
+    },
+    {
+      "say": "So keep the coffee you love. And count the ones you do not even notice.",
+      "template": "figure_card",
+      "params": { "kicker": "REMEMBER THIS", "value": 1095, "prefix": "$", "label": "a year, one cup at a time", "land": "@count" },
+      "sfx": [["chime", "@count"]]
+    }
+  ]
+}

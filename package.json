@@ -1,0 +1,17 @@
+{
+  "name": "sameeps-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sameep's Studio: narration-synced motion videos of any length, made on your own computer.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.221",
+    "lottie-web": "5.13.0",
+    "puppeteer-core": "^25.10.0",
+    "three": "0.170.0"
+  }
+}

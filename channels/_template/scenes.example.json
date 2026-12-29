@@ -1,0 +1,13 @@
+{
+  "id": "", "date": "", "title": "", "orientation": "portrait",
+  "main_picture": "",
+  "facts": ["Write the source of every fact here: page, date, link"],
+  "shots": [
+    {
+      "say": "One dollar a day sounds like nothing.",
+      "template": "price_tag",
+      "params": { "head": "One dollar a day", "thing": "coin", "name": "one coin", "tag": { "value": "$1", "at": "@dollar" } },
+      "sfx": [["pop", "@dollar"]]
+    }
+  ]
+}
