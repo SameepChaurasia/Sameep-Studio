@@ -25,7 +25,8 @@ Write `.\studio` on Windows and `./studio` elsewhere. Most tools show their opti
 | `tools/voice/voxcpm_local.py` | clones your voice on this computer |
 | `tools/voice/indic_tts.py` | Hindi and Sanskrit narration (needs `parler-tts`) |
 | `tools/manim/manim_scene.py` | formulas and graphs with Manim |
-| `tools/assets/pixel_post.py` | cuts out pictures and turns them into pixel art (needs `rembg`) |
+| `studio cutout photo.jpg cut.png` | removes the background of a picture or a whole folder. Install it with `python setup.py --cutout`. `--model bria-rmbg` has finer edges and is for non-commercial use only. Works best with one clear subject |
+| `tools/assets/pixel_post.py` | cuts out pictures and turns them into pixel art (run it with the Python in `engines/rembg`) |
 | `tools/assets/contact_sheet.py` | one overview picture of a folder of pictures |
 | `templates/motion-kit/blender/iso_scenes.py` | twelve 3D scenes for [Blender](https://www.blender.org): `cement`, `smelter`, `fibre`, `telecom`, `finance`, `rolling`, `cars`, `jute`, `money`, `paint`, `port`, `vault` |
 
@@ -66,5 +67,5 @@ ffmpeg -framerate 30 -i out/port/f_%04d.jpg -pix_fmt yuv420p port.mp4
 These parts are here and documented, but nobody has run them in this public version. Please [report](https://github.com/SameepChaurasia/Sameep-Studio/issues) what you find:
 
 - jobs on Kaggle, and voice cloning (`voxcpm_local.py`, `indic_tts.py`)
-- Manim, music search, `pixel_post.py`, `sync-cues`, and the optional repositories of `setup.py --extras`
+- Manim, music search, `sync-cues`, and the optional repositories of `setup.py --extras`
 - macOS and Linux

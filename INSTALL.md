@@ -108,7 +108,9 @@ These work **without** a key: Wikimedia Commons, Openverse, Poly Haven, all voic
 | `python setup.py --voice-clone` | VoxCPM2: your own cloned voice on this computer | about 10 GB of space and an NVIDIA card with 8 GB. Smaller card? Use [Kaggle](kaggle/README.md) |
 | `python setup.py --music-search` | finds the track in your music folder that fits a description | about 3 GB |
 | `python setup.py --manim` | Manim, for mathematics (`tools/manim`) | about 1 GB; on Linux and macOS see [docs.manim.community](https://docs.manim.community/en/stable/installation.html) |
-| `python setup.py --extras` | clones the nine repositories below into `tools/external` | Git |
+| `python setup.py --cutout` | the background remover `studio cutout` with the U²-Net model, free for every use | Python 3.12, about 0.6 GB |
+| `python setup.py --bria` | the same, plus BRIA RMBG 2.0 with finer edges. **Non-commercial use only** ([CC BY-NC 4.0](https://huggingface.co/briaai/RMBG-2.0)); for videos that earn money you need [a licence from BRIA](https://bria.ai) | 1 GB more |
+| `python setup.py --extras` | clones the ten repositories below into `tools/external` | Git |
 
 These repositories are separate projects with their own licences. The studio does not need them; they are helpers we like.
 
@@ -118,11 +120,16 @@ These repositories are separate projects with their own licences. The studio doe
 | [line-art-animation](https://github.com/JDhruv14/line-art-animation) | people and animals drawn in thin ink lines |
 | [claude-animated-shorts](https://github.com/mromidev/claude-animated-shorts) | cartoon Shorts in a 3D world |
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | short films in named art styles |
+| [motion-director](https://github.com/sharbelxyz/motion-director) | an assistant skill by Sharbel for branded films, overlays and 266 motion graphics (about 240 MB; its own installer is for macOS and Linux, on Windows use it from the folder) |
 | [openfilm](https://github.com/openfilm/openfilm) | another way to make films from web pages |
 | [earshot](https://github.com/Leonxlnx/earshot) | sound effects made with code |
 | [claude-eyes](https://github.com/moritzkremb/claude-eyes) | lets an assistant watch a video and learn its rhythm |
 | [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) | titles, descriptions and planning for YouTube |
 | [blender-mcp](https://github.com/ahujasid/blender-mcp) | lets an assistant work in Blender |
+
+You can install several extras at once: `python setup.py --cutout --extras`.
+
+Another skill named Motion Director, by Pawan Joshi (@b.w.pawan, Brand With Pawan), helped us think about movement, light, camera and sound. We found no public download or licence for it, so please ask its author.
 
 Also worth knowing, under stricter licences (AGPL-3.0): [OpenMontage](https://github.com/calesthio/OpenMontage).
 

@@ -11,7 +11,7 @@
   studio gallery [scene ...]                   renders the examples of GALLERY.md again
   studio doctor                                what is installed and what is missing
 
-  studio assets|kaggle|thumbnail|publish-kit|music-bed|music-analyze|motion-audit ...     helper tools, each with its own --help
+  studio assets|cutout|kaggle|thumbnail|publish-kit|music-bed|music-analyze|motion-audit ...     helper tools, each with its own --help
   studio doc-voice|doc-plan|doc-check|doc-render|doc-parts|doc-mix|doc-export ...     long documentaries from a script (docs/DOCUMENTARY.md)
 
 <video> is an id (S001), channel/id when two channels use the same id, or the path of its folder.
@@ -41,7 +41,7 @@ MAX_GAP = {'portrait': 3.3, 'landscape': 4.5}          # longest stretch without
 MIN_SHOT = {'portrait': 2.0, 'landscape': 2.5}
 BARE = 12.5                                             # brightness spread below which the picture area counts as empty
 MOVING_KEYS = {'years', 'slide', 'path', 'print', 'eat'}       # keyframe lists: the picture moves the whole time between their first and last key
-TOOLS = {'assets': 'assets/asset_fetch.py', 'kaggle': 'studio/kaggle_job.py', 'thumbnail': 'publish/make_thumbnail.py', 'publish-kit': 'publish/publish_kit.py',
+TOOLS = {'assets': 'assets/asset_fetch.py', 'cutout': 'assets/cutout.py', 'kaggle': 'studio/kaggle_job.py', 'thumbnail': 'publish/make_thumbnail.py', 'publish-kit': 'publish/publish_kit.py',
          'music-bed': 'audio/music_bed.py', 'music-analyze': 'audio/music_analyze.py', 'motion-audit': 'motion-audit/motion_audit.py',
          # documentaries, planned shot by shot (docs/DOCUMENTARY.md)
          'doc-voice': 'plan-from-script/voice_from_script.py', 'doc-plan': 'plan-from-script/plan_from_script.py', 'doc-check': 'render-from-plan/scene_check.py', 'doc-render': 'render-from-plan/render_from_plan.py',

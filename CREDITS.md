@@ -41,6 +41,8 @@ The way we think about movement was inspired by *Motion Director* by Pawan Joshi
 | [DreamShaper XL](https://huggingface.co/Lykon/dreamshaper-xl-1-0) with [IP-Adapter](https://huggingface.co/h94/IP-Adapter) | pictures | OpenRAIL++-M and Apache-2.0 |
 | [Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts) | Hindi and Sanskrit voice | Apache-2.0 |
 | Stable Video Diffusion (only as a fallback in `video_render.ipynb`) | clips from a picture | Stability AI Community Licence: **limits for large companies**, read it first |
+| [U²-Net](https://github.com/xuebinqin/U-2-Net) through [rembg](https://github.com/danielgatis/rembg) | background remover | Apache-2.0, rembg MIT |
+| [BRIA RMBG 2.0](https://huggingface.co/briaai/RMBG-2.0) (only with `--bria`) | finer background remover | CC BY-NC 4.0: **non-commercial use only**, or a paid licence from BRIA |
 | [CLAP](https://huggingface.co/laion/clap-htsat-unfused) | music search | Apache-2.0 |
 
 Licences change. Read the page of a model before you earn money with what it makes.

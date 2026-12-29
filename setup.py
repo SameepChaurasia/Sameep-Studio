@@ -5,6 +5,8 @@
     python setup.py --voice-clone   also VoxCPM2, to clone your own voice on this computer (NVIDIA card with 8 GB or more advised)
     python setup.py --manim         also Manim, for mathematics animations
     python setup.py --music-search  also a listener that finds a fitting track in your music folder ("studio music-analyze")
+    python setup.py --cutout        also the background remover ("studio cutout"), free for every use
+    python setup.py --bria          also the finer background remover BRIA RMBG 2.0: NON-COMMERCIAL use only (CC BY-NC 4.0), 1 GB
     python setup.py --extras        also clones the optional open-source tools of INSTALL.md into tools/external
 
 Needed before: Python 3.11+, Node.js 22+, FFmpeg and Git. INSTALL.md shows how to get them on Windows, macOS and Linux.
@@ -27,6 +29,7 @@ EXTRAS = {          # optional; each keeps its own licence, none is part of this
     'earshot': 'https://github.com/Leonxlnx/earshot',
     'lemo-opuscar': 'https://github.com/lemomo-ai/lemo-opuscar',
     'line-art-animation': 'https://github.com/JDhruv14/line-art-animation',
+    'motion-director': 'https://github.com/sharbelxyz/motion-director',
     'openfilm': 'https://github.com/openfilm/openfilm',
     'youtube-agent-skill': 'https://github.com/Jakeschincariol/youtube-agent-skill',
 }
@@ -55,7 +58,7 @@ def environment(folder: Path, *packages: str) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    for name in ('voice-clone', 'manim', 'music-search', 'extras'):
+    for name in ('voice-clone', 'manim', 'music-search', 'cutout', 'bria', 'extras'):
         ap.add_argument(f'--{name}', action='store_true')
     a = ap.parse_args()
     step('Checking the four programs')
@@ -96,6 +99,15 @@ def main() -> None:
     if a.music_search:
         step('Music search')
         environment(ROOT / '.venv', 'librosa', 'torch', 'transformers')
+    if a.cutout or a.bria:
+        step('Background remover')
+        if sys.version_info < (3, 12):
+            sys.exit('the background remover needs Python 3.12 or newer')
+        cutter = environment(ROOT / 'engines' / 'rembg', 'rembg[cpu]')
+        if a.bria:
+            print('BRIA RMBG 2.0 is for NON-COMMERCIAL use only (CC BY-NC 4.0). For videos that earn money you need a licence: https://bria.ai')
+        for model in ['u2net'] + ['bria-rmbg'] * a.bria:
+            run(cutter, '-c', f'import rembg; rembg.new_session("{model}")', env={**os.environ, 'U2NET_HOME': str(ROOT / 'engines' / 'rembg')})
     if a.extras:
         step('Optional open-source tools')
         for name, url in EXTRAS.items():

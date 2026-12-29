@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 STUDIO_ROOT = Path(__file__).resolve().parents[2]
-MODEL_DIR = STUDIO_ROOT / "engines" / "rembg" / "models"
+MODEL_DIR = STUDIO_ROOT / "engines" / "rembg"
 os.environ["U2NET_HOME"] = str(MODEL_DIR)
 
 import rembg  # noqa: E402
