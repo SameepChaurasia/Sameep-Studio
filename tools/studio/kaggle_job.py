@@ -22,6 +22,10 @@ KINDS = {                    # kind: (notebook, name the notebook looks for, zip
     'images': ('visuals_render.ipynb', 'visuals_job.json', 'visuals_out.zip'),
     'music': ('music_render.ipynb', 'music_job.json', 'music_out.zip'),
     'video': ('video_render.ipynb', 'video_job.json', 'video_out.zip'),
+    'clips': ('clips_render.ipynb', 'clips_job.json', 'clips_out.zip'),
+    'keyframes': ('keyframes_render.ipynb', 'keyframes_job.json', 'keyframes_out.zip'),
+    'flux': ('flux_render.ipynb', 'flux_job.json', 'flux_out.zip'),
+    'voice-long': ('voxcpm2_month.ipynb', 'job.json', 'voxcpm2_out.zip'),
     'video-fast': ('video_t2v_fast.ipynb', 'video_job.json', 'video_out.zip'),
 }
 GPU = 'NvidiaTeslaT4'        # two T4 cards; the older P100 is too old for the music model

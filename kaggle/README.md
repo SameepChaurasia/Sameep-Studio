@@ -24,6 +24,10 @@ The command sends the job, waits and brings the files back. Job and notebook are
 | `images` | realistic pictures, 1080 x 1920 or 1920 x 1080 | RealVisXL, Real-ESRGAN |
 | `music` | instrumental tracks | ACE-Step 1.5 |
 | `video-fast` | 5 second clips from text | Wan 2.1 |
+| `clips` | clips from your own pictures, for two graphics cards | Wan 2.2, LTX-Video |
+| `keyframes` | pictures in several styles, also changed from a picture of yours | FLUX.1 schnell, Qwen-Image, DreamShaper XL |
+| `flux` | fast pictures that can keep the same character | FLUX.2 klein |
+| `voice-long` | like `voice`, for very long jobs | VoxCPM2 |
 | `video` | clips from text or from one of your pictures, slower | Wan 2.2, Wan 2.1, Stable Video Diffusion |
 
 ## Jobs
@@ -51,6 +55,8 @@ The command sends the job, waits and brings the files back. Job and notebook are
 ```json
 { "clips": [{ "id": "waves", "prompt": "slow waves on black sand, overcast, camera low and still", "aspect": "portrait", "seed": 3 }] }
 ```
+
+`clips` has the same form with an `"engine"` (`wan22_ti2v` or `ltxv_13b_distilled`), an `"image"`, `"width"`, `"height"` and `"frames"` for each clip. `keyframes` and `flux` take `{ "items": [{ "id", "prompt", "seed", "width", "height" }] }`; a `keyframes` item also names its `"engine"`. The first cell of each notebook explains every setting.
 
 For `video` a clip may have `"image": "boat.png"` (the file lies beside `job.json`) and `"motion"`.
 

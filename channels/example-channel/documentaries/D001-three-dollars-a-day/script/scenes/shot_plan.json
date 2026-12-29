@@ -1,0 +1,27 @@
+{
+  "S001": {
+    "template": "kinetic_line",
+    "params": { "headline": "Three dollars. Every single day.", "gold": ["EVERY"], "bg_image": "gallery/media/valley.jpg" }
+  },
+  "S002": {
+    "template": "story_stage",
+    "params": {
+      "place": "shop", "counter": true,
+      "cast": [{ "who": "boy", "x": 0.3 }, { "who": "grandma", "x": 0.7 }],
+      "acts": [{ "who": "boy", "pose": "shrug", "at": 0.6 }, { "who": "grandma", "pose": "show_left", "at": 3.8, "item": "coin" }],
+      "says": [{ "who": "boy", "text": "Only a coffee!", "at": 0.6, "out": 2.4 }, { "who": "grandma", "text": "Let us count.", "at": 3.8 }]
+    }
+  },
+  "S003": {
+    "template": "bars_3d_orbit",
+    "params": {
+      "title": "One coffee, one year", "kicker": "DOLLARS A YEAR",
+      "bars": [{ "label": "Once a week", "value": 156, "display": "$156", "land": 1.9 }, { "label": "Every day", "value": 1095, "display": "$1,095", "color": "#d4af37", "land": 6.2 }]
+    }
+  },
+  "S004": {
+    "template": "figure_card",
+    "params": { "mode": "counter", "value": 1095, "prefix": "$", "display": "$1,095", "label": "a year, one cup at a time", "bg_image": "gallery/media/valley.jpg" },
+    "sync": { "land": "count" }
+  }
+}

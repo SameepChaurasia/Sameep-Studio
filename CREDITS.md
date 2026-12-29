@@ -35,6 +35,11 @@ The way we think about movement was inspired by *Motion Director* by Pawan Joshi
 | [RealVisXL V5.0](https://huggingface.co/SG161222/RealVisXL_V5.0) | pictures | OpenRAIL++: commercial use allowed, with a list of forbidden uses |
 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | larger pictures | BSD-3-Clause |
 | [Wan 2.1 and 2.2](https://github.com/Wan-Video) | clips | Apache-2.0 |
+| [LTX-Video 0.9.8](https://huggingface.co/Lightricks/LTX-Video-0.9.8-13B-distilled) | clips from pictures | LTXV Open Weights Licence: **limits for companies with a large yearly revenue**, read it first |
+| [FLUX.1 schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell), [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | pictures | Apache-2.0 |
+| [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image) and Qwen-Image-Edit | pictures | Apache-2.0 |
+| [DreamShaper XL](https://huggingface.co/Lykon/dreamshaper-xl-1-0) with [IP-Adapter](https://huggingface.co/h94/IP-Adapter) | pictures | OpenRAIL++-M and Apache-2.0 |
+| [Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts) | Hindi and Sanskrit voice | Apache-2.0 |
 | Stable Video Diffusion (only as a fallback in `video_render.ipynb`) | clips from a picture | Stability AI Community Licence: **limits for large companies**, read it first |
 | [CLAP](https://huggingface.co/laion/clap-htsat-unfused) | music search | Apache-2.0 |
 

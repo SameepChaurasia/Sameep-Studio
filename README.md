@@ -12,12 +12,13 @@ Write a script, or let an AI coding assistant write it. Sameep's Studio speaks i
 
 ## What you get
 
-- **50 animated scenes**: 3D charts, flying maps, cartoon characters, miniature cities, documents, timelines, quizzes, physics and more. Also four ready combinations.
+- **500 animated scenes**: [50 main looks](GALLERY.md) and [450 more in six packs](SCENES.md), each with a picture and working settings. 3D charts, flying maps, cartoon characters, miniature cities, documents, timelines, quizzes, physics and more. Also four ready combinations.
 - **Pictures that follow the voice.** Write `"@coffee"` and the animation lands when the voice says "coffee".
 - **Any length.** Long films are rendered in pieces of about two minutes and joined without a gap. If the computer stops, run the same command again and it goes on from there.
 - **No key, no subscription, no graphics card needed to start.** Voice, word timing and rendering run on your computer.
 - **Your own voice**, as a recording or a clone.
 - **A checker** that finds text on text, empty screens, pictures that stand still and words that are never said, before you render.
+- **Documentaries planned shot by shot**: script, shot plan, scenes, quality gate, music, subtitles and credits.
 - **Order for many channels.** Every channel has its folder, its colours, its voice and its list of finished videos.
 
 ## Start in four steps
@@ -60,9 +61,12 @@ Write your lines into the new `scenes.json` ([how](docs/SCENE_SHEET.md)), then:
 |---|---|
 | [INSTALL.md](INSTALL.md) | every program, key and optional repository, step by step, and what to do when something fails |
 | [GALLERY.md](GALLERY.md) | every look: moving picture, name, prompt, settings |
+| [SCENES.md](SCENES.md) | 450 more scenes in six packs |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | prompts for whole videos, series, long films and changes |
 | [docs/SCENE_SHEET.md](docs/SCENE_SHEET.md) | how a video is written down |
 | [docs/CHANNELS.md](docs/CHANNELS.md) | channel folders, names, many channels, long videos |
+| [docs/DOCUMENTARY.md](docs/DOCUMENTARY.md) | long documentaries from a script with notes |
+| [docs/TOOLS.md](docs/TOOLS.md) | every tool and what it does |
 | [docs/HARDWARE.md](docs/HARDWARE.md) | which computer you need and what makes it easier |
 | [docs/GOOD_VIDEOS.md](docs/GOOD_VIDEOS.md) | what we learned about stories, pictures and movement |
 | [kaggle/README.md](kaggle/README.md) | free graphics cards for AI voices, pictures, music and clips |

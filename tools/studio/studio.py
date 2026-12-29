@@ -7,11 +7,12 @@
   studio check  S001                           rules, word anchors and one picture a second (renders/match_sheet.jpg)
   studio voice  S001 [--file my.wav]           speaks the script (or takes your own recording) and times every word
   studio make   S001                           voice -> check -> render -> sound -> channels/<channel>/final
-  studio scenes                                the name of every scene you can use (pictures: GALLERY.md)
+  studio scenes [word]                         every scene you can use, or those about a word (pictures: GALLERY.md, SCENES.md)
   studio gallery [scene ...]                   renders the examples of GALLERY.md again
   studio doctor                                what is installed and what is missing
 
   studio assets|kaggle|thumbnail|publish-kit|music-bed|music-analyze|motion-audit ...     helper tools, each with its own --help
+  studio doc-voice|doc-plan|doc-check|doc-render|doc-parts|doc-mix|doc-export ...     long documentaries from a script (docs/DOCUMENTARY.md)
 
 <video> is an id (S001), channel/id when two channels use the same id, or the path of its folder.
 How to write a scene sheet: docs/SCENE_SHEET.md. Looks and prompts: GALLERY.md and docs/PROMPTS.md.
@@ -41,7 +42,12 @@ MIN_SHOT = {'portrait': 2.0, 'landscape': 2.5}
 BARE = 12.5                                             # brightness spread below which the picture area counts as empty
 MOVING_KEYS = {'years', 'slide', 'path', 'print', 'eat'}       # keyframe lists: the picture moves the whole time between their first and last key
 TOOLS = {'assets': 'assets/asset_fetch.py', 'kaggle': 'studio/kaggle_job.py', 'thumbnail': 'publish/make_thumbnail.py', 'publish-kit': 'publish/publish_kit.py',
-         'music-bed': 'audio/music_bed.py', 'music-analyze': 'audio/music_analyze.py', 'motion-audit': 'motion-audit/motion_audit.py'}
+         'music-bed': 'audio/music_bed.py', 'music-analyze': 'audio/music_analyze.py', 'motion-audit': 'motion-audit/motion_audit.py',
+         # documentaries, planned shot by shot (docs/DOCUMENTARY.md)
+         'doc-voice': 'plan-from-script/voice_from_script.py', 'doc-plan': 'plan-from-script/plan_from_script.py', 'doc-check': 'render-from-plan/scene_check.py', 'doc-render': 'render-from-plan/render_from_plan.py',
+         'doc-parts': 'render-from-plan/parts_from_plan.py', 'doc-mix': 'render-from-plan/mix_final.py', 'doc-export': 'render-from-plan/export_publish.py', 'director': 'render-from-plan/director.py',
+         'timing-audit': 'timing-audit/timing_audit.py', 'clip-ledger': 'clip-ledger/clip_ledger.py', 'vocab-lint': 'vocab-lint/vocab_lint.py', 'voice-check': 'voice-check/voice_check.py',
+         'caption-diff': 'caption-diff/caption_diff.py', 'qa-sync': 'qa-sync/qa_sync.py', 'sync-cues': 'sync-cues/sync_cues.py'}
 
 
 # ---------------------------------------------------------------- channels and videos
@@ -607,7 +613,7 @@ def main() -> int:
     ap.add_argument('--fast', action='store_true', help='make: a quick preview in the folder of the video')
     ap.add_argument('--anyway', action='store_true', help='make: render although the check found points')
     a = ap.parse_args()
-    count = {'new-channel': (1, 1), 'new': (2, 2), 'list': (0, 1), 'voice': (1, 1 if a.file else 999), 'check': (1, 999), 'make': (1, 999), 'gallery': (0, 999)}.get(a.command, (0, 0))
+    count = {'new-channel': (1, 1), 'new': (2, 2), 'list': (0, 1), 'voice': (1, 1 if a.file else 999), 'check': (1, 999), 'make': (1, 999), 'gallery': (0, 999), 'scenes': (0, 9)}.get(a.command, (0, 0))
     if not count[0] <= len(a.names) <= count[1]:
         ap.print_help()
         return 2
@@ -618,7 +624,10 @@ def main() -> int:
     if a.command == 'list':
         return list_videos(a.names[0] if a.names else None)
     if a.command == 'scenes':
-        print('\n'.join(scene_names()))
+        about = {n: p['about'] for n, p in json.loads((STUDIO / 'gallery' / 'packs.json').read_text(encoding='utf-8')).items()}
+        for n in scene_names():
+            if all(w.lower() in f'{n} {about.get(n, "")}'.lower() for w in a.names):
+                print(f'{n:<22} {about.get(n, "")[:110]}'.rstrip())
         return 0
     if a.command == 'doctor':
         return doctor()

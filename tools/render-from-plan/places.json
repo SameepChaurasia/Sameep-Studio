@@ -1,0 +1,604 @@
+{
+ "Mumbai": {
+  "name": "Mumbai",
+  "lon": 72.88,
+  "lat": 19.08,
+  "state": "Maharashtra",
+  "words": [
+   "mumbai",
+   "bombay"
+  ]
+ },
+ "New Delhi": {
+  "name": "New Delhi",
+  "lon": 77.21,
+  "lat": 28.61,
+  "state": "Delhi",
+  "words": [
+   "delhi",
+   "newdelhi",
+   "supremecourt",
+   "tihar",
+   "parliament"
+  ]
+ },
+ "Kolkata": {
+  "name": "Kolkata",
+  "lon": 88.36,
+  "lat": 22.57,
+  "state": "West Bengal",
+  "words": [
+   "kolkata",
+   "calcutta"
+  ]
+ },
+ "Hyderabad": {
+  "name": "Hyderabad",
+  "lon": 78.47,
+  "lat": 17.39,
+  "state": "Telangana",
+  "words": [
+   "hyderabad",
+   "nampally",
+   "madhapur"
+  ]
+ },
+ "Secunderabad": {
+  "name": "Secunderabad",
+  "lon": 78.5,
+  "lat": 17.44,
+  "state": "Telangana",
+  "words": [
+   "secunderabad"
+  ]
+ },
+ "HITEC City": {
+  "name": "HITEC City",
+  "lon": 78.38,
+  "lat": 17.45,
+  "state": "Telangana",
+  "words": [
+   "hitec",
+   "hiteccity"
+  ]
+ },
+ "Bengaluru": {
+  "name": "Bengaluru",
+  "lon": 77.59,
+  "lat": 12.97,
+  "state": "Karnataka",
+  "words": [
+   "bengaluru",
+   "bangalore",
+   "ubcity",
+   "parappana"
+  ]
+ },
+ "Chennai": {
+  "name": "Chennai",
+  "lon": 80.27,
+  "lat": 13.08,
+  "state": "Tamil Nadu",
+  "words": [
+   "chennai",
+   "madras"
+  ]
+ },
+ "Ahmedabad": {
+  "name": "Ahmedabad",
+  "lon": 72.57,
+  "lat": 23.02,
+  "state": "Gujarat",
+  "words": [
+   "ahmedabad",
+   "karnavati"
+  ]
+ },
+ "Mundra": {
+  "name": "Mundra",
+  "lon": 69.72,
+  "lat": 22.84,
+  "state": "Gujarat",
+  "words": [
+   "mundra"
+  ]
+ },
+ "Adipur": {
+  "name": "Adipur",
+  "lon": 70.09,
+  "lat": 23.07,
+  "state": "Gujarat",
+  "words": [
+   "adipur"
+  ]
+ },
+ "Kutch": {
+  "name": "Kutch",
+  "lon": 69.86,
+  "lat": 23.73,
+  "state": "Gujarat",
+  "words": [
+   "kutch",
+   "kachchh"
+  ]
+ },
+ "Tharad": {
+  "name": "Tharad",
+  "lon": 71.63,
+  "lat": 24.4,
+  "state": "Gujarat",
+  "words": [
+   "tharad"
+  ]
+ },
+ "Lucknow": {
+  "name": "Lucknow",
+  "lon": 80.95,
+  "lat": 26.85,
+  "state": "Uttar Pradesh",
+  "words": [
+   "lucknow"
+  ]
+ },
+ "Gorakhpur": {
+  "name": "Gorakhpur",
+  "lon": 83.38,
+  "lat": 26.76,
+  "state": "Uttar Pradesh",
+  "words": [
+   "gorakhpur"
+  ]
+ },
+ "Ghaziabad": {
+  "name": "Ghaziabad",
+  "lon": 77.44,
+  "lat": 28.67,
+  "state": "Uttar Pradesh",
+  "words": [
+   "ghaziabad"
+  ]
+ },
+ "Bhopal": {
+  "name": "Bhopal",
+  "lon": 77.41,
+  "lat": 23.26,
+  "state": "Madhya Pradesh",
+  "words": [
+   "bhopal"
+  ]
+ },
+ "Nashik": {
+  "name": "Nashik",
+  "lon": 73.79,
+  "lat": 19.99,
+  "state": "Maharashtra",
+  "words": [
+   "nashik",
+   "nasik",
+   "isp",
+   "indiasecuritypress"
+  ]
+ },
+ "Pune": {
+  "name": "Pune",
+  "lon": 73.86,
+  "lat": 18.52,
+  "state": "Maharashtra",
+  "words": [
+   "pune",
+   "poona",
+   "bundgarden"
+  ]
+ },
+ "Lonavala": {
+  "name": "Lonavala",
+  "lon": 73.39,
+  "lat": 18.65,
+  "state": "Maharashtra",
+  "words": [
+   "lonavala",
+   "aamby",
+   "aambyvalley"
+  ]
+ },
+ "Belagavi": {
+  "name": "Belagavi",
+  "lon": 74.5,
+  "lat": 15.85,
+  "state": "Karnataka",
+  "words": [
+   "belgaum",
+   "belagavi"
+  ]
+ },
+ "Khanapur": {
+  "name": "Khanapur",
+  "lon": 74.51,
+  "lat": 15.64,
+  "state": "Karnataka",
+  "words": [
+   "khanapur"
+  ]
+ },
+ "Sriganganagar": {
+  "name": "Sriganganagar",
+  "lon": 73.88,
+  "lat": 29.91,
+  "state": "Rajasthan",
+  "words": [
+   "sriganganagar",
+   "ganganagar"
+  ]
+ },
+ "Araria": {
+  "name": "Araria",
+  "lon": 87.47,
+  "lat": 26.15,
+  "state": "Bihar",
+  "words": [
+   "araria"
+  ]
+ },
+ "Godda": {
+  "name": "Godda",
+  "lon": 87.21,
+  "lat": 24.83,
+  "state": "Jharkhand",
+  "words": [
+   "godda"
+  ]
+ },
+ "Visakhapatnam": {
+  "name": "Visakhapatnam",
+  "lon": 83.22,
+  "lat": 17.69,
+  "state": "Andhra Pradesh",
+  "words": [
+   "vizag",
+   "visakhapatnam"
+  ]
+ },
+ "Vijayawada": {
+  "name": "Vijayawada",
+  "lon": 80.65,
+  "lat": 16.51,
+  "state": "Andhra Pradesh",
+  "words": [
+   "vijayawada"
+  ]
+ },
+ "Bhimavaram": {
+  "name": "Bhimavaram",
+  "lon": 81.52,
+  "lat": 16.54,
+  "state": "Andhra Pradesh",
+  "words": [
+   "bhimavaram",
+   "westgodavari"
+  ]
+ },
+ "Medak": {
+  "name": "Medak",
+  "lon": 78.26,
+  "lat": 18.03,
+  "state": "Telangana",
+  "words": [
+   "medak"
+  ]
+ },
+ "Odisha": {
+  "name": "Odisha",
+  "lon": 85.1,
+  "lat": 20.5,
+  "state": "Odisha",
+  "words": [
+   "odisha",
+   "orissa"
+  ]
+ },
+ "Chhattisgarh": {
+  "name": "Chhattisgarh",
+  "lon": 81.87,
+  "lat": 21.27,
+  "state": "Chhattisgarh",
+  "words": [
+   "chhattisgarh"
+  ]
+ },
+ "Rajasthan": {
+  "name": "Rajasthan",
+  "lon": 74.22,
+  "lat": 27.02,
+  "state": "Rajasthan",
+  "words": [
+   "rajasthan"
+  ]
+ },
+ "Bihar": {
+  "name": "Bihar",
+  "lon": 85.31,
+  "lat": 25.1,
+  "state": "Bihar",
+  "words": [
+   "bihar"
+  ]
+ },
+ "Karnataka": {
+  "name": "Karnataka",
+  "lon": 75.71,
+  "lat": 15.32,
+  "state": "Karnataka",
+  "words": [
+   "karnataka"
+  ]
+ },
+ "Maharashtra": {
+  "name": "Maharashtra",
+  "lon": 75.71,
+  "lat": 19.75,
+  "state": "Maharashtra",
+  "words": [
+   "maharashtra"
+  ]
+ },
+ "Gujarat": {
+  "name": "Gujarat",
+  "lon": 71.19,
+  "lat": 22.26,
+  "state": "Gujarat",
+  "words": [
+   "gujarat"
+  ]
+ },
+ "Andhra Pradesh": {
+  "name": "Andhra Pradesh",
+  "lon": 79.74,
+  "lat": 15.91,
+  "state": "Andhra Pradesh",
+  "words": [
+   "andhra",
+   "andhrapradesh"
+  ]
+ },
+ "Jharkhand": {
+  "name": "Jharkhand",
+  "lon": 85.28,
+  "lat": 23.61,
+  "state": "Jharkhand",
+  "words": [
+   "jharkhand"
+  ]
+ },
+ "Uttar Pradesh": {
+  "name": "Uttar Pradesh",
+  "lon": 80.95,
+  "lat": 26.85,
+  "state": "Uttar Pradesh",
+  "words": [
+   "uttarpradesh"
+  ]
+ },
+ "London": {
+  "name": "London",
+  "lon": -0.13,
+  "lat": 51.51,
+  "state": "United Kingdom",
+  "words": [
+   "london",
+   "westminster",
+   "grosvenor",
+   "heathrow",
+   "uk",
+   "britain"
+  ]
+ },
+ "Scotland": {
+  "name": "Scotland",
+  "lon": -4.25,
+  "lat": 55.86,
+  "state": "United Kingdom",
+  "words": [
+   "scotland",
+   "glasgow",
+   "whyte"
+  ]
+ },
+ "Silverstone": {
+  "name": "Silverstone",
+  "lon": -1.02,
+  "lat": 52.07,
+  "state": "United Kingdom",
+  "words": [
+   "silverstone"
+  ]
+ },
+ "New York": {
+  "name": "New York",
+  "lon": -73.99,
+  "lat": 40.69,
+  "state": "United States of America",
+  "words": [
+   "newyork",
+   "brooklyn",
+   "wallstreet",
+   "nyse",
+   "nasdaq",
+   "plaza",
+   "edny"
+  ]
+ },
+ "Ohio": {
+  "name": "Ohio",
+  "lon": -82.1,
+  "lat": 39.33,
+  "state": "United States of America",
+  "words": [
+   "ohio",
+   "athens"
+  ]
+ },
+ "Nairobi": {
+  "name": "Nairobi",
+  "lon": 36.82,
+  "lat": -1.29,
+  "state": "Kenya",
+  "words": [
+   "nairobi",
+   "kenya"
+  ]
+ },
+ "Yangon": {
+  "name": "Yangon",
+  "lon": 96.16,
+  "lat": 16.87,
+  "state": "Myanmar",
+  "words": [
+   "yangon",
+   "rangoon",
+   "myanmar",
+   "ahlone"
+  ]
+ },
+ "Colombo": {
+  "name": "Colombo",
+  "lon": 79.86,
+  "lat": 6.93,
+  "state": "Sri Lanka",
+  "words": [
+   "colombo",
+   "srilanka"
+  ]
+ },
+ "Mannar": {
+  "name": "Mannar",
+  "lon": 79.9,
+  "lat": 8.98,
+  "state": "Sri Lanka",
+  "words": [
+   "mannar"
+  ]
+ },
+ "Haifa": {
+  "name": "Haifa",
+  "lon": 34.99,
+  "lat": 32.79,
+  "state": "Israel",
+  "words": [
+   "haifa",
+   "israel"
+  ]
+ },
+ "Abu Dhabi": {
+  "name": "Abu Dhabi",
+  "lon": 54.37,
+  "lat": 24.45,
+  "state": "United Arab Emirates",
+  "words": [
+   "abudhabi",
+   "uae",
+   "ihc",
+   "dubai",
+   "electrogen"
+  ]
+ },
+ "Amsterdam": {
+  "name": "Amsterdam",
+  "lon": 4.9,
+  "lat": 52.37,
+  "state": "Netherlands",
+  "words": [
+   "amsterdam",
+   "heineken",
+   "netherlands"
+  ]
+ },
+ "Paris": {
+  "name": "Paris",
+  "lon": 2.44,
+  "lat": 48.95,
+  "state": "France",
+  "words": [
+   "paris",
+   "lebourget"
+  ]
+ },
+ "Riyadh": {
+  "name": "Riyadh",
+  "lon": 46.68,
+  "lat": 24.71,
+  "state": "Saudi Arabia",
+  "words": [
+   "saudi",
+   "saudiarabia",
+   "riyadh"
+  ]
+ },
+ "Dhaka": {
+  "name": "Dhaka",
+  "lon": 90.41,
+  "lat": 23.81,
+  "state": "Bangladesh",
+  "words": [
+   "dhaka",
+   "bangladesh"
+  ]
+ },
+ "Carmichael Mine": {
+  "name": "Carmichael Mine",
+  "lon": 146.3,
+  "lat": -22.0,
+  "state": "Australia",
+  "words": [
+   "carmichael",
+   "queensland",
+   "australia",
+   "bravus"
+  ]
+ },
+ "Abbot Point": {
+  "name": "Abbot Point",
+  "lon": 148.08,
+  "lat": -19.88,
+  "state": "Australia",
+  "words": [
+   "abbotpoint"
+  ]
+ },
+ "Mauritius": {
+  "name": "Mauritius",
+  "lon": 57.55,
+  "lat": -20.35,
+  "state": "Mauritius",
+  "words": [
+   "mauritius"
+  ]
+ },
+ "Bangkok": {
+  "name": "Bangkok",
+  "lon": 100.5,
+  "lat": 13.76,
+  "state": "Thailand",
+  "words": [
+   "thailand",
+   "bangkok"
+  ]
+ },
+ "Suez": {
+  "name": "Suez",
+  "lon": 32.55,
+  "lat": 29.97,
+  "state": "Egypt",
+  "words": [
+   "suez"
+  ]
+ },
+ "Singapore": {
+  "name": "Singapore",
+  "lon": 103.82,
+  "lat": 1.35,
+  "state": "",
+  "words": [
+   "singapore"
+  ]
+ }
+}

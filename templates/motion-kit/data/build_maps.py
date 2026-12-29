@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 import shapefile
-from shapely.geometry import MultiPolygon, Polygon, mapping, shape
+from shapely.geometry import MultiPolygon, Polygon, shape
 from shapely.ops import unary_union
 
 src = Path(sys.argv[1])

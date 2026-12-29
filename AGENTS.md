@@ -6,6 +6,8 @@ Commands: `.\studio …` on Windows, `./studio …` elsewhere. `studio --help` l
 
 - **Making or changing a video:** follow `docs/MAKE_A_VIDEO.md`.
 - **Choosing pictures:** `GALLERY.md` has every scene, what it is good for and a working scene sheet.
+- **More pictures:** `studio scenes <word>` searches all 500 scenes; settings of the packs are in `docs/scenes`.
+- **Documentaries with a shot plan:** `docs/DOCUMENTARY.md`. **All tools:** `docs/TOOLS.md`.
 - **Writing the sheet:** `docs/SCENE_SHEET.md`. **Quality rules:** `docs/GOOD_VIDEOS.md`.
 - **A new scene:** `templates/README.md`.
 

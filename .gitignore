@@ -14,6 +14,8 @@ kaggle.json
 /channels/example-channel/finished.csv
 /channels/example-channel/videos/*/renders/
 /channels/example-channel/videos/*/voice/
+/channels/example-channel/documentaries/*/*
+!/channels/example-channel/documentaries/*/script/
 
 # installed or made on each computer
 node_modules/

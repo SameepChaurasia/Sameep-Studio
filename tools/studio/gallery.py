@@ -2,6 +2,7 @@
 
     studio gallery                  everything (10 to 20 minutes)
     studio gallery seesaw map_fly   only these, for example after you changed them
+    studio gallery packs [names]    a picture of every pack scene (gallery/packs.json), SCENES.md and docs/scenes
 """
 import json
 import shutil
@@ -10,11 +11,14 @@ import sys
 from pathlib import Path
 
 import build_project
+from PIL import Image
 from sound import FF
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'gallery'))
 import examples  # noqa: E402
+
+PACKS = json.loads((ROOT / 'gallery' / 'packs.json').read_text(encoding='utf-8'))
 
 GALLERY, WORK, FPS = ROOT / 'gallery', ROOT / 'gallery' / '.work', 12
 
@@ -111,12 +115,37 @@ def parameters(scene: str, seconds: float, params: dict | None) -> str:
     return json.dumps({'say': '…your line…', 'template': scene, 'params': params}, ensure_ascii=False, indent=2).replace('gallery/media/', 'media/').replace('gallery/.work/', 'media/')
 
 
+PACK_TITLES = {'everyday': 'Everyday life', 'lessons': 'Lessons with a cast', 'friends': 'Ten friends and a cricket ground', 'city': 'A city at night', 'bank': 'The dam and the drawer', 'road': 'Taxis on a road'}
+
+
+def write_packs() -> None:
+    """docs/scenes: one page per pack, and SCENES.md that leads to them."""
+    folder = ROOT / 'docs' / 'scenes'
+    folder.mkdir(exist_ok=True)
+    index = ['# Scene packs', '', f'{len(PACKS)} more scenes, each with a picture, what it shows and working settings. They are ordinary scenes: write the name as `"template"` in a scene sheet. '
+             'The 50 looks in [GALLERY.md](GALLERY.md) are the best start; come here when you want one exact picture.', '',
+             'The names, numbers and dates in the examples are placeholders, not facts: put in your own. Times are seconds from the start of the shot; in a real video write `"@word"` instead.', '', '| Pack | Scenes | Drawn for |', '|---|---|---|']
+    for pack, title in PACK_TITLES.items():
+        mine = {n: p for n, p in PACKS.items() if p['pack'] == pack}
+        shape = 'vertical' if all(p['vertical'] for p in mine.values()) else 'both' if any(p['vertical'] for p in mine.values()) else 'landscape'
+        index.append(f'| [{title}](docs/scenes/{pack}.md) | {len(mine)} | {shape} |')
+        out = [f'# {title}', '', f'[All packs](../../SCENES.md) · code: `templates/teach-kit/kit/pack_{pack}.js`', '']
+        for name, p in mine.items():
+            out += [f'### {name}', '', f'<img src="../../gallery/packs/{name}.webp" width="{200 if p["vertical"] else 420}" alt="{name.replace("_", " ")}" loading="lazy">', '', p['about'][:1].upper() + p['about'][1:], '',
+                    '<details><summary>Working settings</summary>', '', '```json', json.dumps({'say': '…your line…', 'template': name, 'params': p['params']}, ensure_ascii=False).replace('gallery/media/', 'media/'), '```', '',
+                    *([f'All settings: `{p["keys"]}`', ''] if p['keys'] else []), '</details>', '']
+        (folder / f'{pack}.md').write_text('\n'.join(out), encoding='utf-8', newline='\n')
+    index += ['', '## How to ask for one', '', '> Make a 40 second Short about saving money. Use `jar_index` for the hook, `fare_meter` for the costs and `figure_card` for the last number. Put every change on the word it belongs to.', '',
+              'Find a scene by word: `studio scenes umbrella`', '']
+    (ROOT / 'SCENES.md').write_text('\n'.join(index), encoding='utf-8', newline='\n')
+
+
 def write_page() -> None:
     out = ['# Gallery: every look, its name and its prompt', '',
            'Find a picture you like, then copy the prompt under it into your AI coding assistant (opened in this folder) and change the topic. '
            'The name in `code` is what you write as `"template"` in a scene sheet. In a real video the times come from your voice: write `"@word"` instead of a number and the animation lands on that word ([docs/SCENE_SHEET.md](docs/SCENE_SHEET.md)).', '',
            'Every scene also works as a vertical Short. All names, numbers and people in these examples are made up or common knowledge.', '', '**Jump to:** [Combinations](#combinations) · ' + ' · '.join(f'[{g}](#{g.lower().replace(" ", "-")})' for g in dict.fromkeys(e[0] for e in examples.EXAMPLES)), '',
-           '## Combinations', '', 'A good video mixes looks. These four recipes are a safe start.', '']
+           '## Combinations', '', 'A good video mixes looks. These four recipes are a safe start. 450 more scenes: [SCENES.md](SCENES.md).', '']
     for name, title, teaches, prompt, orientation, shots in examples.COMBOS:
         out += [f'### {title}', '', f'<img src="gallery/{name}.webp" width="{260 if orientation == examples.P else 560}" alt="{title}">', '', teaches, '', f'Scenes: {" → ".join(f"`{s[0]}`" for s in shots)}', '', '**Prompt**', '', f'> {prompt}', '']
     group = ''
@@ -131,9 +160,52 @@ def write_page() -> None:
     (ROOT / 'GALLERY.md').write_text('\n'.join(out), encoding='utf-8', newline='\n')
 
 
+def pack_stills(names: list[str]) -> list[str]:
+    """One picture of every pack scene, looked at in four moments. Twenty scenes share a page, so 450 of them take minutes, not hours."""
+    from studio import SIZE
+    (GALLERY / 'packs').mkdir(exist_ok=True)
+    faults, unknown = [], [n for n in names if n not in PACKS]
+    if unknown:
+        sys.exit(f'no pack scene called {", ".join(unknown)}')
+    for vertical in (True, False):
+        todo = [n for n in names or PACKS if PACKS[n]['vertical'] == vertical]
+        for k in range(0, len(todo), 20):
+            group, (w, h), t = todo[k:k + 20], SIZE['portrait' if vertical else 'landscape'], 0.0
+            work = WORK / f'pack_{group[0]}'
+            shutil.rmtree(work, ignore_errors=True)
+            work.mkdir(parents=True)
+            spec, samples, owner = {'width': w, 'height': h, 'theme': 'night', 'audio': None, 'captions': None, 'shots': []}, [], []
+            for name in group:
+                p = PACKS[name]
+                spec['shots'].append({'id': name, 'start': round(t, 3), 'end': round(t + p['seconds'], 3), 'template': name, 'params': local(p['params'])})
+                for part in (0.12, 0.45, p.get('still', 0.72), 0.94):
+                    samples.append({'t': round(t + p['seconds'] * part, 3), 'jpg': str(work / f'{name}_{len(owner) % 4}.jpg')})
+                    owner.append(name)
+                t += p['seconds']
+            spec['duration'] = round(t, 3)
+            build_project.build(spec, work / 'page')
+            (work / 'jobs.json').write_text(json.dumps({'width': w, 'height': h, 'samples': samples}), encoding='utf-8')
+            subprocess.run(['node', str(ROOT / 'tools' / 'studio' / 'frames.mjs'), str(work / 'page'), str(work / 'jobs.json'), str(work / 'look.json')], check=True)
+            for name in group:
+                with Image.open(work / f'{name}_2.jpg') as im:
+                    im.resize((270, 480) if vertical else (480, 270), Image.LANCZOS).save(GALLERY / 'packs' / f'{name}.webp', quality=68, method=6)
+            for n, r in enumerate(json.loads((work / 'look.json').read_text(encoding='utf-8'))):
+                faults += [f'{owner[n] if n < len(owner) else group[0]}: {q["kind"]}: {q["text"]}' for q in r['issues']]
+            shutil.rmtree(work)
+            print(f'{group[0]} … {group[-1]}: {len(group)} pictures', flush=True)
+    faults = sorted(set(faults))
+    print('\n'.join(faults))
+    return faults
+
+
 def main(names: list[str]) -> int:
     from studio import scene_names
-    missing = set(scene_names()) - set(examples.by_name)
+    if names[:1] == ['packs']:
+        draw_media()
+        faults = pack_stills(names[1:])
+        write_packs()
+        return 1 if faults else 0
+    missing = set(scene_names()) - set(examples.by_name) - set(PACKS)
     if missing:
         print(f'no example yet for: {", ".join(sorted(missing))}')
     draw_media()

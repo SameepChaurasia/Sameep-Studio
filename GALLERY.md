@@ -8,7 +8,7 @@ Every scene also works as a vertical Short. All names, numbers and people in the
 
 ## Combinations
 
-A good video mixes looks. These four recipes are a safe start.
+A good video mixes looks. These four recipes are a safe start. 450 more scenes: [SCENES.md](SCENES.md).
 
 ### Money Short: hook, story, proof, rule
 
